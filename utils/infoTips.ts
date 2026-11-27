@@ -71,6 +71,42 @@ export const INFO_TIPS = {
   platformFilter:
     "Show only ads that are also running on this ad platform.",
   contactTap: 'Someone tapped your phone number or email on your Adverteese ad page.',
+  adminApiConfig:
+    "Where you enter the connection details for each ad platform. Only change these if you know the new details are correct.",
+  adminAutoApprove:
+    "When on, new ads go live without you checking them first. Leave it off if you want to review every ad.",
+  adminConversionMetrics:
+    "Which results (such as purchases or sign-ups) the platform counts and reports back to advertisers.",
+  adminDailyBudgetLimit:
+    "The most any single ad can spend in one day. It protects customers from overspending by mistake.",
+  adminDefaultCurrency:
+    "The currency shown to people who have not picked one themselves.",
+  adminEmailVerification:
+    "When on, new people must confirm their email address before they can use their account.",
+  adminEnablePlatform:
+    "Switch an ad platform on or off for all customers. Off means customers cannot publish to it.",
+  adminFeaturedFee:
+    "The extra charge for featuring an ad so more people see it.",
+  adminMaintenanceMode:
+    "Shows a 'be right back' notice to visitors while you make changes. Customers cannot use the site while it is on.",
+  adminManagedAccounts:
+    "Customers whose ads Adverteese runs for them. Their ad accounts stay separate from yours.",
+  adminMaxAdDuration:
+    "The longest time, in days, that one ad can run before it has to be renewed.",
+  adminMaxCampaigns:
+    "The most ad campaigns one customer can have at the same time.",
+  adminRecaptcha:
+    "The check that tells real people from automated bots on sign-up and sign-in forms.",
+  adminRetention:
+    "How long old records are kept before they are removed.",
+  adminSandbox:
+    "A practice mode that uses test settings, so nothing real is charged or published.",
+  adminStripeGateway:
+    "The payment provider that takes card payments. Test mode uses pretend cards, live mode takes real money.",
+  adminTwoFactor:
+    "An extra sign-in step, such as a code sent to a phone, that makes accounts harder to break into.",
+  adminUserRegistration:
+    "When off, new people cannot create accounts. Existing customers are not affected.",
 } as const;
 
 export type InfoTipKey = keyof typeof INFO_TIPS;

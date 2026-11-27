@@ -9,6 +9,8 @@ export type PlanFormData = {
   tier: 'free' | 'basic' | 'premium' | 'enterprise';
   price: number;
   price_yearly: number;
+  price_gbp: number | null;
+  price_yearly_gbp: number | null;
   supports_yearly: boolean;
   currency: string;
   ad_limit: number;
@@ -30,6 +32,8 @@ export interface SubscriptionPlan {
   tier: Database['public']['Enums']['plan_tier'];
   price: number;
   price_yearly: number | null;
+  price_gbp?: number | null;
+  price_yearly_gbp?: number | null;
   supports_yearly: boolean;
   currency: string;
   ad_limit: number;
