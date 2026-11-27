@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`welcome email matches snapshot 1`] = `
+"<div style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f7; padding: 40px 0;">
+  <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden;">
+    <div style="background-color: #4f46e5; color: #ffffff; text-align: center; padding: 24px;">
+  <h1 style="margin: 0; font-size: 24px;">Welcome to Adverteese!</h1>
+</div>
+    <div style="padding: 32px;">
+      <div style="text-align: center; padding: 40px 20px;">
+  <img src="https://adverteese.com/38b5c07a-2e3f-4ddd-9440-206215846ee2.png" alt="Adverteese Logo" style="width: 120px; margin-bottom: 20px;" />
+  <h2 style="margin: 0; color: #333; font-size: 24px;">Hello John Doe</h2>
+  <p style="color: #555; font-size: 16px; line-height: 1.5; margin: 20px 0;">We're excited to have you on board.</p>
+  <a href="https://adverteese.com/dashboard" style="display: inline-block; background-color: #4f46e5; color: #ffffff; padding: 12px 24px; border-radius: 4px; text-decoration: none; font-weight: bold;">Get Started</a>
+</div>
+    </div>
+    <div style="background-color: #f9fafb; text-align: center; padding: 24px; color: #666; font-size: 14px;">
+  <p style="margin: 0;">Best regards,<br><strong>The Adverteese Team</strong></p>
+</div>
+  </div>
+</div>"
+`;

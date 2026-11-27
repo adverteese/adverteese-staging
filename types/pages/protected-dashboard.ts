@@ -1,0 +1,15 @@
+export type { Ad as AppProtectedDashboardPageAd } from './internal/protected-dashboard-page';
+export type { Ad as AppProtectedDashboardSearchPageAd } from './internal/protected-dashboard-search-page';
+export type { AdditionalMetricsPayload as AppProtectedDashboardPageAdditionalMetricsPayload } from './internal/protected-dashboard-page';
+export type { AdsEngagementTableProps as AppProtectedDashboardPageAdsEngagementTableProps } from './internal/protected-dashboard-page';
+export type { DeviceAnalytics as AppProtectedDashboardSearchPageDeviceAnalytics } from './internal/protected-dashboard-search-page';
+export type { EmptyMetricStateProps as AppProtectedDashboardPageEmptyMetricStateProps } from './internal/protected-dashboard-page';
+export type { GeoDistributionEntry as AppProtectedDashboardPageGeoDistributionEntry } from './internal/protected-dashboard-page';
+export type { GeoGranularity as AppProtectedDashboardPageGeoGranularity } from './internal/protected-dashboard-page';
+export type { GeoPlatformBreakdown as AppProtectedDashboardPageGeoPlatformBreakdown } from './internal/protected-dashboard-page';
+export type { GeoPlatformDetail as AppProtectedDashboardPageGeoPlatformDetail } from './internal/protected-dashboard-page';
+export type { PerformanceBreakdownEntry as AppProtectedDashboardPagePerformanceBreakdownEntry } from './internal/protected-dashboard-page';
+export type { PlatformMetricSummary as AppProtectedDashboardPagePlatformMetricSummary } from './internal/protected-dashboard-page';
+export type { PublicationRecord as AppProtectedDashboardPagePublicationRecord } from './internal/protected-dashboard-page';
+export type { StatChipProps as AppProtectedDashboardPageStatChipProps } from './internal/protected-dashboard-page';
+export type { UserProfile as AppProtectedDashboardSearchPageUserProfile } from './internal/protected-dashboard-search-page';

@@ -1,0 +1,12 @@
+{
+  "lint": {
+    "include": ["supabase/functions/**/*.ts"],
+    "exclude": [
+      "supabase/functions/**/*.test.ts",
+      "supabase/functions/**/*.spec.ts"
+    ],
+    "rules": {
+      "exclude": ["no-import-prefix"]
+    }
+  }
+}

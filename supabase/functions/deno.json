@@ -1,0 +1,6 @@
+{
+  "deploy": {
+    "include": ["_shared", "_shared/**/*"],
+    "exclude": ["**/*.test.ts", "**/*.spec.ts"]
+  }
+}

@@ -1,0 +1,94 @@
+Adverteese Campaign Creator – Project Overview
+==============================================
+
+1. Product Vision
+-----------------
+- Adverteese provides an AI-assisted campaign studio that helps marketers design, launch, and optimize ads across Google, Meta, TikTok, and YouTube from a single workspace (`src/App.tsx`, `src/components/ads/*`).
+- The platform pairs a marketing-facing website (`src/pages/Index.tsx`, `src/pages/Services.tsx`, `src/pages/Pricing.tsx`) with authenticated dashboards for campaign execution, analytics, billing, CRM, and admin operations (`src/pages/Dashboard.tsx`, `src/pages/Analytics.tsx`, `src/pages/admin/AdminDashboard.tsx`).
+- Supabase supplies authentication, relational storage, file buckets, and Edge Functions that power integrations, AI workflows, and secure back-office processes (`src/integrations/supabase/client.ts`, `supabase/functions/*`).
+
+2. Core Technology Stack
+------------------------
+- Frontend: Vite + React 18 + TypeScript with Tailwind CSS, shadcn/ui primitives, Radix UI headless components, Framer Motion, React Router, React Query, and form handling through React Hook Form + Zod (`package.json`, `src/App.tsx`).
+- Backend: Supabase Postgres with row-level security, Supabase Auth for session cookies, Storage for campaign media, and Deno-based Edge Functions for server logic (`supabase/migrations/*.sql`, `supabase/functions/*`).
+- AI: OpenAI GPT-5 for creative ideation, embeddings, and policy-aware generation plus html-to-image/jspdf for creative exports (`supabase/functions/openai-campaign-agent/index.ts`, `src/components/ads/AIGenerateModal.tsx`).
+- Payments & Integrations: Stripe billing, TikTok/Google/Facebook Ads APIs, and Tawk.to live chat widget.
+
+3. Frontend Application Experience
+----------------------------------
+- Routing shell (`src/App.tsx`): wraps the app in `AuthProvider`, `SystemSettingsProvider`, `QueryClientProvider`, and `ThemeProvider`. It defines public marketing routes, authenticated user routes, and admin-only routes guarded by `ProtectedRoute`.
+- Marketing site: Home page hero, testimonials, animated product walkthrough, and CTA journeys load dynamic testimonials from Supabase with suspense fallbacks (`src/pages/Index.tsx`). Additional content pages cover services, pricing, testimonials, careers, FAQ, blog, and legal notices (`src/pages/*.tsx`).
+- Auth flows: Email/password, signup confirmation, password reset, and Supabase-backed two-factor onboarding handled in `src/pages/auth/*` plus `useAuth.tsx` for session management and CSRF-protected Supabase calls.
+- Campaign workspace: Users create and edit ads through form-driven builders, brand kits, creative galleries, and platform selectors (`src/pages/ads/*.tsx`, `src/components/ads/*`). The multi-step AI modal generates copy variations, images, targeting, compliance checks, and creative scoring before syncing with forms.
+- Analytics dashboards: Real-time campaign metrics, channel performance charts, device insights, and creative scoring widgets consume Supabase views through hooks like `useAdAnalytics.tsx`, `useRealTimeAnalytics.tsx`, and `useAdminRealTimeAnalytics.tsx`.
+- Billing & subscriptions: Pricing views, paywall surfaces, and customer portal hand-offs live in `src/pages/Billing.tsx`, `src/components/billing/*`, and `src/components/subscription/*`.
+- Collaboration tools: In-app messaging (`src/pages/Messages.tsx`), support center (`src/pages/Support.tsx`), help center, and optional AIAssistant widget overlay (`src/components/ai/AIAssistant.tsx`).
+- Admin suite: Separate routes provide user management, subscription oversight, platform configuration, AI model tuning, content approvals, testimonial curation, system health dashboards, and security audit inspection (`src/pages/admin/*.tsx`, `src/components/admin/*`).
+- Voice & live chat: `src/components/voice/*` integrates WebRTC voice rooms and text-to-speech experiences; Tawk.to messenger loads on demand via `src/components/tawk/TawkToChat.tsx`.
+
+4. Supabase Data Model Highlights
+---------------------------------
+- Campaign entities: `ads`, `ad_images`, `ad_platform_publications`, `ad_targeting_scaffolds`, and `ad_performance_metrics` tables capture creative assets, media, publishing state, targeting recipes, and multi-channel KPIs (`src/integrations/supabase/types.ts`).
+- Customer context: `profiles` stores user metadata and roles, `advertiser_profiles` maintains business settings, `subscription_plans` + `user_subscriptions` track billing tiers, and `payments` records Stripe transactions.
+- Engagement data: `testimonials`, `blog_posts`, `announcements`, `messages`, `newsletter_subscribers`, `activity_logs`, and `conversion_events` support marketing content, CRM, and analytics.
+- Governance & observability: `security_audit_log`, `policy_flags`, `admin_action_audit`, `device_analytics`, `rate_limits`, and `user_sessions` deliver compliance tracking and operational telemetry.
+- Supporting enums: `ad_status`, `publication_status`, `payment_status`, `plan_tier`, and `publishing_platform` enforce consistent workflow states.
+
+5. Edge Function Landscape (Supabase `functions/`)
+--------------------------------------------------
+- Access & security: `auth-with-captcha`, `csrf-token`, `setup-2fa`, `verify-2fa`, `server-rate-limit`, and `_shared/ip-protection.ts` guard the perimeter with hCaptcha, CSRF tokens, IP allowlists, and token verification.
+- Admin APIs: `admin-ads`, `admin-announcements`, `admin-blog`, `admin-create-user`, `admin-delete-user`, `admin-job-applications`, `admin-jobs`, `admin-platform-settings`, `admin-system-health`, and `platform-config` centralize privileged actions with role enforcement and audit logging hooks.
+- AI & automation: `openai-campaign-agent`, `enhanced-ai-generation`, `generate-ai-ad`, `generate-copy-pack`, and `generate-targeting` coordinate GPT-5 prompts, embeddings, economic scoring, and asset packaging for frontend consumers.
+- Publishing connectors: `publish-to-platforms`, `google-ads-integration`, `facebook-ads-integration`, `tiktok-ads-integration`, and `youtube-ads-integration` translate campaign payloads into vendor-specific requests, apply policy filters, and persist returned IDs.
+- Payments: `create-stripe-payment`, `stripe-webhook`, `create-paystack-payment`, `verify-payment-status`, and `sync-payments` mediate checkouts, subscription updates, and ledger reconciliation.
+- Communications: `send-contact-email`, `send-service-consultation-email`, `send-ad-approved-email`, `send-verification-email`, `send-password-recovery-email`, and `newsletter-subscribe` deliver transactional mail via shared Resend adapters.
+- Customer portals & utilities: `customer-portal`, `get-profile-details`, `get-public-ads`, `predictive-analytics`, `realtime-voice-chat`, `text-to-speech`, `text-to-speech-elevenlabs`, and `render` support ancillary flows (career submissions, dashboards, AI narration, render exports, FX refresh).
+- Shared modules: `_shared/cors.ts`, `_shared/internal-call.ts`, `_shared/rate-limit.ts`, `_shared/logger.ts`, and `_shared/csrf.ts` provide common middleware for consistent headers, tracing, rate limiting, CSRF validation, and secure service-role access.
+
+6. AI Generation & Optimization Flow
+------------------------------------
+- Frontend flow: `AIGenerateModal.tsx` guides users through brief submission, copy pack generation, image creation, policy linting, creative scoring, and optimization tips before injecting results into ad forms.
+- Chat assistants: `OpenAIAgentChat.tsx`, `EnhancedAIChat.tsx`, and `AIAssistant.tsx` expose conversational planners that maintain step-wise reasoning, fetch embeddings for context, and surface follow-up suggestions.
+- Backend orchestration: `supabase/functions/openai-campaign-agent` calls GPT-5 chat completions, enforces reasoning budgets, derives embeddings (`text-embedding-3-small`), writes structured creative assets, and logs policy output for review.
+- Compliance & scoring: Utilities like `src/utils/policyLint.ts` and `src/utils/creativeScore.ts` evaluate generated content, while audit functions record moderation results (`supabase/functions/_shared/logger.ts`, `content_moderation_log` table).
+
+7. Security & Compliance
+------------------------
+- RLS and role enforcement: `SECURITY_IMPLEMENTATION.md` documents mitigations for prior privilege escalation, including strict RLS, admin-only profile updates, and service-role bound admin functions.
+- CSRF & cookies: Supabase client wrapper `src/integrations/supabase/client.ts` injects API keys, persists sessions, and ensures CSRF tokens accompany every `functions.invoke` call (`src/integrations/supabase/csrf.ts`).
+- Audit trails: Edge functions call `log_security_event` and `admin_action_audit` to persist critical actions, surfaced in admin dashboards.
+- HTTP hardening: `vercel.json` sets CSP, HSTS, X-Frame-Options, and Permissions-Policy headers for the Vercel front-end.
+- External service safety: Redirect sanitization, domain allowlists, and secure link components live in `src/utils`, `src/hooks/useSecureForm.tsx`, and `src/components/security/*`.
+
+8. Operations, Tooling, and Deployment
+--------------------------------------
+- Local development: Clone, run `npm install`, copy `.env.example` to `.env`, supply Supabase URL/keys plus optional function URL and hCaptcha keys, then start Vite dev server via `npm run dev` (see `README.md`).
+- Scripts: `npm run lint`, `npm run check:types`, `npm run test`, and `npm run ci:verify` enforce formatting, ESLint, strict TypeScript, and Vitest coverage gates. `scripts/check-duplicate-dependencies.ts` prevents dependency duplication.
+- Testing: Component and hook coverage under `src/tests/*.test.ts[x]` validate AI modal flows, pricing logic, currency conversion, policy checks, session management, and UI regressions using Vitest + Testing Library.
+- Build & deploy: `npm run build` compiles the Vite bundle for Vercel; Supabase Edge Functions deploy via `supabase functions deploy <name>`. Environment secrets are managed in Supabase/Vercel dashboards (`vercel.json.env` references `HCAPTCHA_SECRET_KEY`).
+- Assets & exports: `html-to-image`, `jspdf`, and `jspdf-autotable` support creative downloads; marketing media lives in `public/` and `src/assets/`.
+
+9. Real-Time Data & Observability
+---------------------------------
+- React Query + Supabase listeners provide live dashboards for ad performance, platform health, and voice chat status (`src/hooks/useRealTimeAnalytics.tsx`, `src/components/admin/AdminSystemHealth.tsx`).
+- `activity_logs`, `security_audit_log`, and `device_analytics` underpin monitoring widgets; admin panels expose filters, timeline charts, and export actions (`src/components/admin/*`).
+- Rate limiting and IP protection modules enforce quotas at the edge while writing incidents to observability tables for investigation.
+
+10. Directory Quick Reference
+-----------------------------
+- `src/components/ads/` – Campaign builders, AI generators, media galleries, platform adapters, metrics dashboards.
+- `src/components/admin/` – Admin dashboards for users, subscriptions, announcements, jobs, testimonials, security, and platform settings.
+- `src/components/ai/` – Conversational assistants, enhanced AI chat surfaces, and supporting tests.
+- `src/hooks/` – Authentication, subscription status, analytics, currency conversion, secure forms, voice chat, and system settings.
+- `src/pages/` – All marketing, dashboard, admin, auth, billing, and support routes.
+- `supabase/functions/` – Deno edge functions grouped by domain (admin, AI, payments, integrations, messaging, utilities).
+- `supabase/migrations/` – Database schema evolution for ads, media, AI memory, profiles, policies, and compliance tables.
+- `docs/design/media-gallery-refactor.md` – Product design notes for the media gallery overhaul.
+- `SECURITY_IMPLEMENTATION.md` – Full security remediation history and remaining recommendations.
+
+11. Next Steps & Resources
+--------------------------
+- Review `README.md` for setup quickstart and environment variable details.
+- Consult `SECURITY_IMPLEMENTATION.md` before modifying auth, admin, or Supabase policies.
+- Use Supabase Studio to inspect tables listed above; migrations provide canonical column definitions.
+- Coordinate deployment secrets (Supabase project ref, OpenAI keys, ad platform credentials, Stripe keys, hCaptcha tokens) across `.env`, Supabase secrets, and Vercel environment variables.

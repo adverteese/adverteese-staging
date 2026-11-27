@@ -1,0 +1,22 @@
+# Allow major crawlers to index the site
+User-agent: Googlebot
+Allow: /
+Disallow: /*mall?pid=
+Disallow: /index.php?
+
+User-agent: Bingbot
+Allow: /
+Disallow: /*mall?pid=
+Disallow: /index.php?
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Default rule for all bots
+User-agent: *
+Allow: /
+Disallow: /*mall?pid=
+Disallow: /index.php?

@@ -1,0 +1,58 @@
+# Deploys ONLY the two large Edge Functions to live Supabase.
+# Runs ONLY when someone clicks "Run workflow" in the GitHub Actions tab.
+# It never runs on a push or on a schedule.
+# Needs one GitHub secret: SUPABASE_ACCESS_TOKEN (create it, use it, then revoke it).
+name: Deploy big Edge Functions (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-big-edge-functions
+  cancel-in-progress: false
+
+env:
+  PROJECT_REF: xwemyroexajqexwjzbby
+
+jobs:
+  deploy:
+    # Safety: only the approved branch may deploy.
+    if: github.ref == 'refs/heads/fix/auto-publish-approval-gate'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      # JWT login stays ON (the CLI default) for both functions.
+      # An explicit check below fails the run if config.toml ever turns it off.
+      - name: Check login (verify_jwt) is not switched off for these two
+        run: |
+          if grep -nE '^\[functions\.(publish-to-platforms|openai-campaign-agent)\]' -A3 supabase/config.toml | grep -Ei 'verify_jwt *= *false'; then
+            echo "verify_jwt is false for one of the two functions. Stopping."
+            exit 1
+          fi
+
+      # The newest Supabase CLI refuses the old local-testing-only [inbucket]
+      # block in config.toml. It has nothing to do with deploying. We remove it
+      # from THIS runner's temporary copy only. Nothing is committed or changed
+      # in the repository.
+      - name: Remove unsupported local-testing block (runner copy only)
+        run: |
+          sed -i '/^\[inbucket\]/,/^$/d' supabase/config.toml
+          if grep -q '^\[inbucket\]' supabase/config.toml; then echo "inbucket block still present"; exit 1; fi
+
+      - name: Deploy publish-to-platforms
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy publish-to-platforms --project-ref "$PROJECT_REF" --use-api --yes
+
+      - name: Deploy openai-campaign-agent
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy openai-campaign-agent --project-ref "$PROJECT_REF" --use-api --yes
