@@ -173,3 +173,24 @@ Note: Vercel's free "Hobby" plan is for non-commercial use. A preview test is fi
 
 - **Storage clean-up, review before deleting.** Claude gives the owner the list of 644 candidate files, grouped by month, first. The owner confirms before anything is removed. Files can instead be moved aside for a trial period rather than deleted. Nothing is deleted without written approval.
 - Re-check storage size once more videos are uploaded (images 529 and videos 154 at last count).
+
+---
+## L. Status as of 29 Nov 2026
+
+**Done**
+- Preview site live at `adverteese-staging.vercel.app` (Vercel Hobby, clean single-commit copy of this branch; no scripts, `.env.example` blanked).
+- Backend fixes live: `stripe-webhook` and `social-connect-callback` no longer blocked by the browser-origin check; 8 backend-only SQL functions locked.
+- Platforms reconnected from the preview admin screen: Facebook (login expires 26 Jan 2027), Google Ads, YouTube Ads, TikTok.
+- Scheduled jobs all ran (alerts 08:30, alert emails 09:00, FX 02:30, USD prices 03:15). `weekly-analyst` first runs Mon 30 Nov 06:00 UTC.
+- Site links: 4 dead targets fixed (`/Doc`, `/cookies`, `/admin/categories`, `/auth/login`).
+
+**Waiting**
+- Instagram: add `instagram_basic` and `pages_read_engagement` to the Meta app use cases, then reconnect.
+- Meta app is in development mode: only app admins/testers can connect Facebook/Instagram until Meta App Review approves the permissions.
+- Privacy page: sidebar lists "Cookies and Tracking" but there is no matching section (needs reviewed wording, not invented text).
+- Stripe test event, leaked-password protection, Postgres upgrade after backup, Supabase token revoked and GitHub secret deleted.
+- Rotate exposed Google OAuth, Resend and hCaptcha keys (found in old commit history of the original repo).
+- Remove old `192.168...` addresses from allowed origins once the developer confirms they are unused.
+- "New signup" alert; reconnect Facebook before 26 Jan 2027.
+
+**At final sign-off:** merge to `main` (owner commit), apply migration #23, delete stray Vercel variables incl. `NEXT_PUBLIC_HCAPTCHA_SECRET_KEY`.

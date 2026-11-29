@@ -15,11 +15,14 @@ export const useAdAnalytics = (): AdAnalyticsTracker => {
   const [isUpdating, setIsUpdating] = useState(false);
   const pendingUpdates = useRef<Record<string, { views: number; clicks: number }>>({});
   const retryAttempts = useRef<Record<string, number>>({});
+  // Each hook instance needs its own channel name: several ad cards on one page
+  // share this hook, and Supabase reuses (and refuses to re-subscribe) a channel with the same name.
+  const channelName = useRef(`ad_analytics_updates_${Math.random().toString(36).slice(2)}`);
 
   // Real-time subscription to ads table changes
   useEffect(() => {
     const channel = supabase
-      .channel('ad_analytics_updates')
+      .channel(channelName.current)
       .on(
         'postgres_changes',
         {

@@ -583,7 +583,7 @@ const EnhancedAdminDashboard = () => {
                     Blog Management
                   </Button>
                 </Link>
-                <Link to="/admin/categories">
+                <Link to="/admin/content">
                   <Button variant="outline" className="w-full justify-start">
                     <Target className="h-4 w-4 mr-2" />
                     Category Management

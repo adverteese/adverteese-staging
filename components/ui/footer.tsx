@@ -90,7 +90,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link 
-                  to="/Doc" 
+                  to="/doc" 
                   className="text-muted-foreground hover:text-primary transition-colors text-sm">
                   Docs
                 </Link>
@@ -184,7 +184,7 @@ const Footer = () => {
               Terms
             </Link>
             <Link
-              to="/cookies"
+              to="/privacy#cookies"
               className="text-muted-foreground hover:text-primary transition-colors text-sm"
             >
               Cookies

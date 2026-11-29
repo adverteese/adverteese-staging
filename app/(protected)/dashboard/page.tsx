@@ -1456,7 +1456,7 @@ const Dashboard = () => {
           <div className="text-center space-y-4">
             <p className="text-muted-foreground">You must be logged in to view the dashboard.</p>
             <Button asChild>
-              <Link to="/auth/login">Go to Login</Link>
+              <Link to="/login">Go to Login</Link>
             </Button>
           </div>
         </div>
