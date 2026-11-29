@@ -883,8 +883,17 @@ const toErrorMessage = (error: unknown): string => {
 };
 
 serve(async (req) => {
-  const corsHeaders = getCorsHeaders(req);
-  if (corsHeaders instanceof Response) return corsHeaders;
+  // The OAuth provider (Google, Meta, TikTok) sends the user's browser here as a
+  // plain page redirect, so its Origin/Referer is the provider, not our site.
+  // The signed, expiring `state` token below is what protects this endpoint,
+  // so the browser-origin allow-list is only enforced for CORS preflights.
+  const originCheck = getCorsHeaders(req);
+  if (originCheck instanceof Response && req.method === "OPTIONS") {
+    return originCheck;
+  }
+  const corsHeaders: Record<string, string> = originCheck instanceof Response
+    ? {}
+    : originCheck;
 
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
