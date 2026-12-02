@@ -1,6 +1,6 @@
 # Adverteese: final apply checklist (live Supabase)
 
-STATUS (24 Nov 2026): backup, secrets, Stripe destination, migrations 1-22 and 8 functions are LIVE. Still to do: the two big functions (docs/DEPLOY-BIG-FUNCTIONS-HOWTO.md), the three schedules in section E, new website code, then migration #23 (section D, step 7). Work through the rest in order. If a step fails, STOP and tell Claude the exact message. Never paste keys or passwords into chat (names of secrets are fine, values are not).
+STATUS (2 Dec 2026): backup, secrets, Stripe destination, migrations 1-22 plus the New Signup alert (migration 24, applied 2 Dec) and 12 functions are LIVE (social-connect-callback v122 fixes the Google/Meta redirect). Facebook, Google, YouTube and TikTok are connected; Instagram is waiting on the Meta app setup (Facebook Login for Business configuration, needs Admin on the Meta app). Google OAuth is In production. Still to do: merge the branch to main (new website code), then migration #23 (section D, step 7), Postgres upgrade after 5 Dec. If a step fails, STOP and tell Claude the exact message. Never paste keys or passwords into chat (names of secrets are fine, values are not).
 
 Plain-English rule of thumb: BACK UP FIRST, run the database files, THEN deploy the functions that need them, THEN set the schedules, THEN test. (Order corrected: some functions, e.g. stripe-webhook, call database functions that the SQL files create.) The secret-column lock (#23) is the one exception: it goes LAST, right after the new website code is live.
 
