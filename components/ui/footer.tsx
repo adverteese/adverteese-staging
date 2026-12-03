@@ -112,7 +112,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  to="/help"
+                  to="/contact"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
                 >
                   Help Center

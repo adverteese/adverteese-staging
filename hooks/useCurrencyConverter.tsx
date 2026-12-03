@@ -67,7 +67,7 @@ export const useCurrencyConverter = () => {
     fetchRates();
 
     const channel = supabase
-      .channel('currency-rates-changes')
+      .channel(`currency-rates-changes-${Math.random().toString(36).slice(2)}`)
       .on(
         'postgres_changes',
         {

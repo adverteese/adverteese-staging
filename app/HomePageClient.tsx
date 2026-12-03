@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Navigation from '@/components/ui/navigation';
 import Footer from '@/components/ui/footer';
+import WatchDemoDialog from '@/components/home/WatchDemoDialog';
 import { Button } from '@/components/ui/button';
 import { Iphone } from "@/components/magicui/iphone"
 import { TextReveal } from '@/components/magicui/text-reveal';
@@ -15,7 +16,7 @@ import MacbookScrollDemo from '@/components/ui/macbook-scroll-demo';
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Zap, Target, BarChart3, Sparkles, Rocket, ArrowRight, Play, ChevronRight } from 'lucide-react';
+import { Zap, Target, BarChart3, Sparkles, Rocket, ArrowRight, ChevronRight } from 'lucide-react';
 
 import type { AppHomePageClientHomeTestimonial as HomeTestimonial } from '@/types/pages/home';
 
@@ -157,14 +158,7 @@ export default function Index() {
                     </Button>
                   </Link>
 
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="group px-8 py-4 text-lg font-semibold border-2 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
-                  >
-                    <Play className="mr-2 h-5 w-5" />
-                    Watch Demo
-                  </Button>
+                  <WatchDemoDialog signedIn={!!user} />
                 </div>
               </div>
               {/* IPhone */}
@@ -321,10 +315,12 @@ export default function Index() {
                               Join businesses using Adverteese to simplify advertising and make better campaign decisions.
                             </p>
 
-                            <Button className="inline-flex items-center rounded-2xl bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-sm font-semibold shadow-lg hover:shadow-xl hover:scale-105">
-                              Get Started
-                              <ChevronRight className="ml-2 w-4 h-4" />
-                            </Button>
+                            <Link to={user ? '/dashboard' : '/auth?tab=signup'}>
+                              <Button className="inline-flex items-center rounded-2xl bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 text-sm font-semibold shadow-lg hover:shadow-xl hover:scale-105">
+                                Get Started
+                                <ChevronRight className="ml-2 w-4 h-4" />
+                              </Button>
+                            </Link>
                           </div>
                         </div>
                       </article>

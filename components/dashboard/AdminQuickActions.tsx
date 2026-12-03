@@ -97,7 +97,7 @@ export const AdminQuickActions: React.FC<AdminQuickActionsProps> = ({
       title: 'System Health',
       description: 'Monitor system performance and health',
       icon: <Database className="w-5 h-5" />,
-      href: '/admin/health',
+      href: '/admin/system-health',
       color: 'bg-teal-50 border-teal-200 hover:bg-teal-100',
       iconColor: 'text-teal-600',
       badge: systemAlerts > 0 ? systemAlerts : undefined,

@@ -188,6 +188,36 @@ const Privacy = () => {
 
                   <Separator className="my-8" />
 
+                  <section id="sharing" className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Globe className="h-6 w-6 text-primary mr-3" />
+                      <h2 className="text-2xl font-semibold">Information Sharing</h2>
+                    </div>
+                    <p className="text-muted-foreground mb-4">
+                      We do not sell your personal information. We share it only where it is needed to run Adverteese, and only as far as that purpose requires:
+                    </p>
+                    <ul className="space-y-3 text-muted-foreground mb-4">
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Service providers:</strong> companies that help us run the service, such as hosting and database, payment processing, email delivery, bot protection and AI tools used to help create ad content. They may use your information only to provide their service to us.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Advertising platforms you choose to connect:</strong> when you approve an ad, we send it, and the details needed to run it, to the platforms you connected (for example Meta, Google or TikTok). Those platforms handle it under their own privacy policies.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Legal and safety:</strong> where the law requires it, or to protect the rights, safety and security of our users, the public and Adverteese.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Business changes:</strong> if Adverteese is involved in a merger or sale, your information may transfer to the new owner, who must keep to this policy.</span>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <Separator className="my-8" />
+
                   <section id="security" className="mb-8">
                     <div className="flex items-center mb-4">
                       <Lock className="h-6 w-6 text-primary mr-3" />
@@ -279,6 +309,35 @@ const Privacy = () => {
 
                   <Separator className="my-8" />
 
+                  <section id="cookies" className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Eye className="h-6 w-6 text-primary mr-3" />
+                      <h2 className="text-2xl font-semibold">Cookies and Tracking</h2>
+                    </div>
+                    <p className="text-muted-foreground mb-4">
+                      Cookies and similar browser storage are small pieces of data saved on your device. We use them to make the site work and to remember your choices:
+                    </p>
+                    <ul className="space-y-3 text-muted-foreground mb-4">
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Essential:</strong> keeping you signed in, protecting forms against bots and abuse, and keeping the service secure. The site cannot work properly without these.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Preferences:</strong> remembering choices such as your cookie banner answer, display settings and items you have saved.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0" />
+                        <span><strong>Measurement:</strong> we do not currently use third-party analytics or advertising cookies on this site. If that changes, we will update this page and ask for your consent first where the law requires it.</span>
+                      </li>
+                    </ul>
+                    <p className="text-muted-foreground mb-4">
+                      You can accept or decline non-essential storage using the cookie banner, and you can clear or block cookies in your browser settings. Blocking essential cookies may stop parts of the site from working. The optional Meta conversion measurement described below is separate and only applies with your consent.
+                    </p>
+                  </section>
+
+                  <Separator className="my-8" />
+
                   <section id="meta-measurement" className="mb-8">
                     <div className="flex items-center mb-4">
                       <Globe className="h-6 w-6 text-primary mr-3" />
@@ -342,6 +401,18 @@ const Privacy = () => {
                     <p className="text-muted-foreground">
                       To ask about or object to this processing, contact us using the details
                       below.
+                    </p>
+                  </section>
+
+                  <Separator className="my-8" />
+
+                  <section id="updates" className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Calendar className="h-6 w-6 text-primary mr-3" />
+                      <h2 className="text-2xl font-semibold">Policy Updates</h2>
+                    </div>
+                    <p className="text-muted-foreground mb-4">
+                      We may update this policy from time to time, for example when our service or the law changes. The date at the top of this page shows when it was last updated. If we make a significant change, we will tell you by email or with a notice on the site before it takes effect. Continuing to use Adverteese after an update means you accept the updated policy.
                     </p>
                   </section>
 
